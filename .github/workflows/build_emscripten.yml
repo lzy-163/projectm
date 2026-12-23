@@ -2,13 +2,13 @@ name: Emscripten
 
 on:
   push:
-      branches: 
+      branches:
         - "*"
       tags:
         - "*"
-    
+
   pull_request:
-      branches: 
+      branches:
         - "*"
 
 jobs:
@@ -20,9 +20,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: 'recursive'
-      
+
       - name: Setup emsdk
-        uses: mymindstorm/setup-emsdk@v13
+        uses: mymindstorm/setup-emsdk@v14
         with:
           # Make sure to set a version number!
           version: 3.1.53
@@ -59,7 +59,7 @@ jobs:
       - name: Install
         run: |
           cd "${{ github.workspace }}/cmake-build" && emmake make install
-          
+
         # emcmake cmake --build "${{ github.workspace }}/cmake-build" --config "Release" --target install
 
       - name: Upload Artifact
